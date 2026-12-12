@@ -58,6 +58,7 @@ import com.wmods.wppenhacer.xposed.features.others.GoogleTranslate
 import com.wmods.wppenhacer.xposed.features.others.GroupAdmin
 import com.wmods.wppenhacer.xposed.features.others.JumpFirstMessage
 import com.wmods.wppenhacer.xposed.features.others.MenuHome
+import com.wmods.wppenhacer.xposed.features.others.settings.WaeSettingsHost
 import com.wmods.wppenhacer.xposed.features.others.MinorFixes
 import com.wmods.wppenhacer.xposed.features.others.Stickers
 import com.wmods.wppenhacer.xposed.features.others.TextStatusComposer
@@ -136,6 +137,7 @@ internal object FeatureRegistry {
         TextStatusComposer::class.java,
         ToastViewer::class.java,
         MenuHome::class.java,
+        WaeSettingsHost::class.java,
         AntiWa::class.java,
         CustomPrivacy::class.java,
         AudioTranscript::class.java,

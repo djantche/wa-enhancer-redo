@@ -8,8 +8,10 @@ import android.os.Looper
 import android.text.format.Formatter
 import android.view.View
 import android.widget.LinearLayout
+import android.view.Gravity
 import android.widget.ProgressBar
 import android.widget.TextView
+import com.wmods.wppenhacer.xposed.utils.WaeUi
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.components.AlertDialogWpp
 import com.wmods.wppenhacer.xposed.utils.Utils
@@ -22,7 +24,9 @@ class StatusDownloadProgress(
 
     private val handler = Handler(Looper.getMainLooper())
     private var dialog: Dialog? = null
-    private var fileText: TextView? = null
+    private var labelText: TextView? = null
+    private var percentText: TextView? = null
+    private var sizeText: TextView? = null
     private var fileBar: ProgressBar? = null
 
     @Volatile
@@ -32,15 +36,41 @@ class StatusDownloadProgress(
         val host = activity ?: return
         handler.post {
             if (host.isFinishing || host.isDestroyed) return@post
-            val padding = Utils.dipToPixels(20f)
             val root = LinearLayout(host).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(padding, padding, padding, 0)
+                setPadding(Utils.dipToPixels(24f), Utils.dipToPixels(12f), Utils.dipToPixels(24f), 0)
             }
-            fileText = TextView(host).apply { visibility = View.GONE }.also(root::addView)
-            fileBar = ProgressBar(host, null, android.R.attr.progressBarStyleHorizontal).apply {
-                max = 100
-                visibility = View.GONE
+            val row = LinearLayout(host).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            row.addView(WaeUi.iconChip(host, R.drawable.download))
+            val column = LinearLayout(host).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                ).apply { marginStart = Utils.dipToPixels(16f) }
+            }
+            labelText = WaeUi.text(host, 13f, WaeUi.textSecondary).apply {
+                text = Utils.getString(R.string.downloading).trim()
+            }.also(column::addView)
+            percentText = WaeUi.text(host, 26f, WaeUi.textPrimary, bold = true).apply {
+                text = "0%"
+            }.also(column::addView)
+            row.addView(column)
+            root.addView(row)
+            fileBar = WaeUi.progressBar(host).apply {
+                isIndeterminate = true
+                (layoutParams as LinearLayout.LayoutParams).topMargin = Utils.dipToPixels(18f)
+            }.also(root::addView)
+            sizeText = WaeUi.text(host, 12f, WaeUi.textSecondary).apply {
+                gravity = Gravity.END
+                visibility = View.INVISIBLE
+                text = " "
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = Utils.dipToPixels(8f) }
             }.also(root::addView)
             dialog = AlertDialogWpp(host)
                 .setTitle(title)
@@ -64,35 +94,28 @@ class StatusDownloadProgress(
         lastPercent = percent
         handler.post {
             val host = activity ?: return@post
-            val label = Utils.getString(R.string.downloading).trim()
             val readSize = Formatter.formatShortFileSize(host, read)
-            fileText?.apply {
+            labelText?.text = Utils.getString(R.string.downloading).trim()
+            percentText?.text = if (total > 0) "$percent%" else readSize
+            sizeText?.apply {
                 text = if (total > 0) {
-                    val totalSize = Formatter.formatShortFileSize(host, total)
-                    "$label $percent%\n$readSize / $totalSize"
-                } else {
-                    "$label\n$readSize"
-                }
-                visibility = View.VISIBLE
+                    "$readSize / ${Formatter.formatShortFileSize(host, total)}"
+                } else ""
+                visibility = if (total > 0) View.VISIBLE else View.INVISIBLE
             }
             fileBar?.apply {
                 isIndeterminate = total <= 0
                 if (total > 0) progress = percent
-                visibility = View.VISIBLE
             }
         }
     }
 
     override fun onDecrypting() {
         handler.post {
-            fileText?.apply {
-                text = Utils.getString(R.string.decrypting)
-                visibility = View.VISIBLE
-            }
-            fileBar?.apply {
-                isIndeterminate = true
-                visibility = View.VISIBLE
-            }
+            labelText?.text = Utils.getString(R.string.decrypting)
+            percentText?.text = "…"
+            sizeText?.visibility = View.INVISIBLE
+            fileBar?.isIndeterminate = true
         }
     }
 

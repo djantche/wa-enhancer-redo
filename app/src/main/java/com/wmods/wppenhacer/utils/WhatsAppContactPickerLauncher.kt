@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 
 object WhatsAppContactPickerLauncher {
     const val EXTRA_PICKER_MODE = "picker_mode"
+    const val REQUEST_CONTACT_PICKER = 0xff2515
     const val EXTRA_CONTACT_MODE = "contact_mode"
 
     private val whatsappPackages = listOf("com.whatsapp", "com.whatsapp.w4b")

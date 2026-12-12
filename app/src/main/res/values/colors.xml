@@ -32,14 +32,35 @@
     <color name="gradient_end_warning">#FF6D00</color>
 
     <color name="whatsapp_green">#25D366</color>
+    <color name="wa_divider">#E9EDEF</color>
+    <color name="page_background">#FFFFFF</color>
+    <color name="group_card">#F2F4F6</color>
+    <color name="group_divider">#E2E6E9</color>
+    <color name="icon_secondary">#54656F</color>
+    <color name="accent_green">#1DAA61</color>
+    <color name="accent_on_soft">#0B5D33</color>
+    <color name="accent_soft">#D9FDD3</color>
+    <color name="danger">#D93025</color>
+    <color name="danger_soft">#FDE7E5</color>
+    <color name="chip_privacy">#3B82F6</color>
+    <color name="chip_media">#F59E0B</color>
+    <color name="chip_custom">#A855F7</color>
+    <color name="chip_record">#EF4444</color>
+    <color name="chip_home">#64748B</color>
+    <color name="chip_general">#1DAA61</color>
+    <color name="hero_icon_bg">#B3FFFFFF</color>
+    <color name="status_success_bg">#D9FDD3</color>
+    <color name="status_warning_bg">#FFF1C9</color>
+    <color name="status_error_bg">#FFDAD6</color>
+    <color name="status_update_bg">#D6E8FF</color>
     <color name="whatsapp_dark_green">#128C7E</color>
     <color name="whatsapp_teal">#075E54</color>
 
-    <color name="surface_elevated">#FAFAFA</color>
-    <color name="surface_container">#F5F5F5</color>
-    <color name="surface_container_high">#EEEEEE</color>
+    <color name="surface_elevated">#FFFFFF</color>
+    <color name="surface_container">#F0F2F5</color>
+    <color name="surface_container_high">#E9EDEF</color>
 
-    <color name="nav_indicator">#E8F5E9</color>
+    <color name="nav_indicator">#D9FDD3</color>
     <color name="nav_background">#FFFFFF</color>
 
     <color name="ripple_color">#1F000000</color>
@@ -50,12 +71,12 @@
     <color name="status_inactive">#FF5252</color>
     <color name="status_warning">#FFAB40</color>
 
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
+    <color name="text_primary">#111B21</color>
+    <color name="text_secondary">#667781</color>
     <color name="text_tertiary">#9E9E9E</color>
     <color name="text_on_gradient">#FFFFFF</color>
 
-    <color name="background_color">#FAFAFA</color>
+    <color name="background_color">#FFFFFF</color>
     <color name="surface_color">#FFFFFF</color>
     <color name="primary_color">#00796B</color>
 

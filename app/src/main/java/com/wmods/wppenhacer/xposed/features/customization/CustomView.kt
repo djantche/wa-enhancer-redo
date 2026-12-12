@@ -35,7 +35,7 @@ import androidx.core.graphics.scale
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.wmods.wppenhacer.BuildConfig
-import com.wmods.wppenhacer.preference.ThemePreference
+import com.wmods.wppenhacer.xposed.features.others.settings.WaeFiles
 import com.wmods.wppenhacer.utils.ColorReplacement.replaceColors
 import com.wmods.wppenhacer.utils.IColors
 import com.wmods.wppenhacer.xposed.core.Feature
@@ -106,7 +106,7 @@ class CustomView(loader: ClassLoader, preferences: SharedPreferences) :
             changeDPI(activity1, xprefs, properties!!)
         }
 
-        themeDir = File(ThemePreference.rootDirectory, folderTheme)
+        themeDir = File(WaeFiles.themes, folderTheme)
         val cssContent = "$filterItens\n$customCss"
         cacheImages = DrawableCache(Utils.application, 100 * 1024 * 1024)
 

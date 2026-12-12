@@ -7,7 +7,6 @@ import android.os.Bundle
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.wmods.wppenhacer.model.ContactPickerResult
-import com.wmods.wppenhacer.preference.ContactPickerPreference
 import com.wmods.wppenhacer.utils.WhatsAppContactPickerLauncher
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore.ActivityChangeState
@@ -68,7 +67,7 @@ class ActivityController(classLoader: ClassLoader, preferences: SharedPreference
                 val activity = instance as Activity
                 val id = args[0] as Int
                 val intent = args[2] as Intent?
-                if (id == ContactPickerPreference.REQUEST_CONTACT_PICKER && intent != null) {
+                if (id == WhatsAppContactPickerLauncher.REQUEST_CONTACT_PICKER && intent != null) {
                     processResultContact(intent, activity)
                 }
                 activity.finish()
@@ -108,7 +107,7 @@ class ActivityController(classLoader: ClassLoader, preferences: SharedPreference
             )
             activity.startActivityForResult(
                 pickerIntent,
-                ContactPickerPreference.REQUEST_CONTACT_PICKER
+                WhatsAppContactPickerLauncher.REQUEST_CONTACT_PICKER
             )
         }
     }

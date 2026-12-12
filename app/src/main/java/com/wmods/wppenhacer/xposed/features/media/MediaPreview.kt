@@ -450,6 +450,7 @@ class MediaPreview(
                 isIndeterminate = false
                 max = 100
                 progress = 0
+                com.wmods.wppenhacer.xposed.utils.WaeUi.styleProgress(this)
                 val progressParams = LinearLayout.LayoutParams(
                     dpToPx(context, 200),
                     dpToPx(context, 8)

@@ -22,6 +22,7 @@ import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.AlertDialogWpp
+import com.wmods.wppenhacer.xposed.utils.WaeUi
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp.UserJid
 import com.wmods.wppenhacer.xposed.core.components.WaContactWpp
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
@@ -117,7 +118,12 @@ class DownloadCoverPhoto(classLoader: ClassLoader, preferences: SharedPreference
         val shown = runCatching { cover.drawable?.toJpeg() }
             .onFailure { logDebug(it) }.getOrNull() ?: return
         AlertDialogWpp(activity)
-            .setMessage(Utils.getString(R.string.download_cover_photo_question))
+            .setView(
+                WaeUi.messageView(
+                    activity, R.drawable.download,
+                    Utils.getString(R.string.download_cover_photo_question)
+                )
+            )
             .setPositiveButton(Utils.getString(R.string.download)) { _, _ ->
                 Utils.executor.execute { saveContactInfoCover(userJid, shown) }
             }

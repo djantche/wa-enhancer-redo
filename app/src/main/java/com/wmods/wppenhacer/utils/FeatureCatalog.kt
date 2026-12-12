@@ -16,8 +16,59 @@ object FeatureCatalog {
 
     @JvmStatic
     fun search(context: Context, query: String?): List<SearchableFeature> {
-        if (query.isNullOrBlank()) return ArrayList()
-        return getAllFeatures(context).filter { it.matches(query) }
+        val tokens = tokenize(query)
+        if (tokens.isEmpty()) return ArrayList()
+        return getAllFeatures(context)
+            .mapNotNull { feature -> score(feature, tokens)?.let { feature to it } }
+            .sortedByDescending { it.second }
+            .map { it.first }
+    }
+
+    /** Lower-cased, accent-free words of a query. */
+    @JvmStatic
+    fun tokenize(query: String?): List<String> =
+        fold(query.orEmpty()).split(Regex("\\s+")).filter { it.isNotBlank() }
+
+    /** Lower-cases and strips accents; "Écran" and "ecran" compare equal. */
+    @JvmStatic
+    fun fold(text: String): String = java.text.Normalizer
+        .normalize(text, java.text.Normalizer.Form.NFD)
+        .replace(Regex("\\p{Mn}+"), "")
+        .lowercase(java.util.Locale.ROOT)
+
+    /** Like [fold], but keeps one output character per input character, for highlighting. */
+    @JvmStatic
+    fun foldPreservingLength(text: String): String {
+        val out = StringBuilder(text.length)
+        for (c in text) {
+            val folded = fold(c.toString())
+            out.append(if (folded.length == 1) folded[0] else c.lowercaseChar())
+        }
+        return out.toString()
+    }
+
+    /**
+     * Every query word must match somewhere. Title hits rank above tag hits, which rank
+     * above summary hits; words starting a title word rank highest.
+     */
+    private fun score(feature: SearchableFeature, tokens: List<String>): Int? {
+        val title = fold(feature.title)
+        val summary = fold(feature.summary.orEmpty())
+        val tags = feature.searchTags.joinToString(" ") { fold(it) }
+        val category = fold(feature.category.displayName)
+        var total = 0
+        for (token in tokens) {
+            total += when {
+                title.startsWith(token) -> 120
+                Regex("\\b" + Regex.escape(token)).containsMatchIn(title) -> 90
+                title.contains(token) -> 60
+                tags.contains(token) -> 40
+                summary.contains(token) -> 25
+                category.contains(token) -> 10
+                else -> return null
+            }
+        }
+        return total
     }
 
     private fun buildFeatureCatalog(context: Context): List<SearchableFeature> {

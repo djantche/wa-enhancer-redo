@@ -4,10 +4,10 @@
     <style name="AppTheme" parent="Theme" />
 
     <style name="ThemeOverlay.MaterialGreen" parent="ThemeOverlay.Material3">
-        <item name="colorPrimary">#9CD899</item>
-        <item name="colorOnPrimary">#00390A</item>
-        <item name="colorPrimaryContainer">#15531B</item>
-        <item name="colorOnPrimaryContainer">#B8F5B4</item>
+        <item name="colorPrimary">#21C063</item>
+        <item name="colorOnPrimary">#07210F</item>
+        <item name="colorPrimaryContainer">#144D37</item>
+        <item name="colorOnPrimaryContainer">#D9FDD3</item>
         <item name="colorSecondary">#B9CCB3</item>
         <item name="colorOnSecondary">#253423</item>
         <item name="colorSecondaryContainer">#3B4B38</item>
@@ -16,8 +16,8 @@
         <item name="colorOnTertiary">#003738</item>
         <item name="colorTertiaryContainer">#1E4D4E</item>
         <item name="colorOnTertiaryContainer">#BCEBEB</item>
-        <item name="colorAccent">#9CD899</item>
-        <item name="android:colorAccent">#9CD899</item>
+        <item name="colorAccent">#21C063</item>
+        <item name="android:colorAccent">#21C063</item>
     </style>
 
     <style name="ThemeOverlay.MaterialBlue" parent="ThemeOverlay.Material3">
@@ -120,5 +120,24 @@
         <item name="colorOnTertiaryContainer">#FFDCC2</item>
         <item name="colorAccent">#FFB0D5</item>
         <item name="android:colorAccent">#FFB0D5</item>
+    </style>
+
+    <!-- WhatsApp-like neutral surfaces, used with preset colours (not Monet) -->
+    <style name="ThemeOverlay.WhatsAppSurfaces">
+        <item name="android:colorBackground">#0B141A</item>
+        <item name="colorSurface">#0B141A</item>
+        <item name="colorSurfaceDim">#0B141A</item>
+        <item name="colorSurfaceBright">#111B21</item>
+        <item name="colorSurfaceContainerLowest">#0B141A</item>
+        <item name="colorSurfaceContainerLow">#111B21</item>
+        <item name="colorSurfaceContainer">#17232A</item>
+        <item name="colorSurfaceContainerHigh">#1F2C34</item>
+        <item name="colorSurfaceContainerHighest">#2A3942</item>
+        <item name="colorSurfaceVariant">#1F2C34</item>
+        <item name="colorOnSurface">#E9EDEF</item>
+        <item name="colorOnBackground">#E9EDEF</item>
+        <item name="colorOnSurfaceVariant">#8696A0</item>
+        <item name="colorOutline">#667781</item>
+        <item name="colorOutlineVariant">#222D34</item>
     </style>
 </resources>

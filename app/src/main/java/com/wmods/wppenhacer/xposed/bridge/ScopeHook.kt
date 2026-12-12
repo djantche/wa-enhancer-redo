@@ -82,10 +82,19 @@ object ScopeHook : YukiBaseHooker() {
                             val (authority, providerMethod) = when (arg) {
                                 "getHookBinder" -> "hookprovider" to "getHookBinder"
                                 "getPrefs" -> "preferences" to PrefsProvider.METHOD_GET_ALL
+                                in PrefsProvider.WHATSAPP_METHODS -> "preferences" to arg
                                 else -> return@before
                             }
 
                             val ctx = instance<ContentProvider>().context ?: return@before
+                            // Writes are only forwarded for WhatsApp, checked before the
+                            // binder identity is cleared below.
+                            val forwardedExtras = if (providerMethod in PrefsProvider.WHATSAPP_METHODS) {
+                                val callers = ctx.packageManager
+                                    .getPackagesForUid(Binder.getCallingUid()).orEmpty()
+                                if (callers.none { it in PrefsProvider.WRITERS }) return@before
+                                args[2] as? Bundle
+                            } else null
                             YLog.debug(msg = "Wa Enhancer: Trying to allow blocking")
                             runCatching {
                                 Binder::class.java.getMethod("allowBlockingForCurrentThread")
@@ -94,7 +103,7 @@ object ScopeHook : YukiBaseHooker() {
                             result = Utils.binderLocalScope<Bundle?> {
                                 val uri =
                                     "content://${BuildConfig.APPLICATION_ID}.$authority".toUri()
-                                ctx.contentResolver.call(uri, providerMethod, null, null)
+                                ctx.contentResolver.call(uri, providerMethod, null, forwardedExtras)
                             }
                             runCatching {
                                 Binder::class.java.getMethod("defaultBlockingForCurrentThread")

@@ -10,7 +10,7 @@ import android.util.DisplayMetrics
 import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.ImageView
-import com.wmods.wppenhacer.preference.ThemePreference
+import com.wmods.wppenhacer.xposed.features.others.settings.WaeFiles
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.utils.YukiLog
 import java.io.File
@@ -91,7 +91,7 @@ class WallpaperView(
             if (prefs.getBoolean("wallpaper", false)) {
                 return prefs.getString("wallpaper_file", "") ?: ""
             }
-            return ThemePreference.rootDirectory.absolutePath + "/" + prefs.getString(
+            return WaeFiles.themes.absolutePath + "/" + prefs.getString(
                 "folder_theme",
                 ""
             ) + "/" + properties.getProperty("wallpaper_file")

@@ -1,14 +1,12 @@
 package com.wmods.wppenhacer.xposed.core
 
 import android.app.Application
-import android.content.ComponentName
-import android.content.Intent
 import android.os.Build
 import android.os.Looper
 import android.util.Log
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
-import com.wmods.wppenhacer.activities.CrashReportActivity
+import com.wmods.wppenhacer.xposed.features.others.settings.WaeCrash
 import com.wmods.wppenhacer.xposed.utils.YukiLog
 
 internal object CrashHandler {
@@ -24,7 +22,11 @@ internal object CrashHandler {
                 YukiLog.log(throwable)
                 val isMainThread = Looper.getMainLooper().thread == thread
                 if (isMainThread || throwable is Error) {
-                    application.startActivity(buildReportIntent(application, whatsAppVersion, throwable))
+                    // Shown in WhatsApp on the next start: the module app has no screens.
+                    WaeCrash.save(
+                        application,
+                        buildCrashInfo(application, whatsAppVersion) + "\n\n" + Log.getStackTraceString(throwable)
+                    )
                 }
             } catch (e: Throwable) {
                 YukiLog.log(e)
@@ -32,18 +34,6 @@ internal object CrashHandler {
                 previousHandler?.uncaughtException(thread, throwable) ?: Runtime.getRuntime().exit(2)
             }
         }
-    }
-
-    private fun buildReportIntent(
-        application: Application,
-        whatsAppVersion: String,
-        throwable: Throwable
-    ) = Intent().apply {
-        component = ComponentName(BuildConfig.APPLICATION_ID, CrashReportActivity::class.java.name)
-        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        putExtra(CrashReportActivity.EXTRA_CRASH_INFO, buildCrashInfo(application, whatsAppVersion))
-        putExtra(CrashReportActivity.EXTRA_CRASH_TRACE, Log.getStackTraceString(throwable))
     }
 
     private fun buildCrashInfo(application: Application, whatsAppVersion: String): String {

@@ -3718,13 +3718,15 @@ object Unobfuscator {
     fun loadAntiRevokeFStatusMethod(classLoader: ClassLoader): Method {
         return UnobfuscatorCache.getInstance().getMethod(classLoader) {
             val fStatusKeyClass = loadFStatusKeyClass(classLoader)
-            val clazz = findFirstClassUsingStrings(
-                classLoader,
-                StringMatchType.Contains,
-                "RevokeStatusManager/failed"
-            )
+            // WhatsApp 2.27 renamed the manager's log markers, so accept both the old and the new one.
+            val clazz = listOf(
+                "RevokeStatusManager/failed",
+                "RevokeStatusManager/double-revoke"
+            ).firstNotNullOfOrNull { marker ->
+                findFirstClassUsingStrings(classLoader, StringMatchType.Contains, marker)
+            } ?: throw Exception("Revoke FStatus manager class not found")
             // Older versions compile the store result enum into boxed Integer constants.
-            clazz!!.declaredMethods.firstOrNull { method ->
+            clazz.declaredMethods.firstOrNull { method ->
                 (Enum::class.java.isAssignableFrom(method.returnType) ||
                     method.returnType == Int::class.javaObjectType) &&
                     method.parameterTypes.count { fStatusKeyClass.isAssignableFrom(it) } >= 2

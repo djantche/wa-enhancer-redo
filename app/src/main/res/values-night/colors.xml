@@ -1,23 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="surface_elevated">#1E1E1E</color>
-    <color name="surface_container">#252525</color>
-    <color name="surface_container_high">#2C2C2C</color>
+    <color name="surface_elevated">#111B21</color>
+    <color name="surface_container">#1F2C34</color>
+    <color name="surface_container_high">#202C33</color>
 
-    <color name="nav_indicator">#1B5E20</color>
-    <color name="nav_background">#121212</color>
+    <color name="nav_indicator">#144D37</color>
+    <color name="nav_background">#17232A</color>
 
     <color name="ripple_color">#33FFFFFF</color>
 
     <color name="card_shadow">#00000000</color>
 
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#B3B3B3</color>
+    <color name="text_primary">#E9EDEF</color>
+    <color name="text_secondary">#8696A0</color>
 
     <color name="gradient_start_primary">#26A69A</color>
     <color name="gradient_end_primary">#00796B</color>
 
     <color name="whatsapp_green">#25D366</color>
+    <color name="wa_divider">#222D34</color>
+    <color name="page_background">#0B141A</color>
+    <color name="group_card">#17232A</color>
+    <color name="group_divider">#24323A</color>
+    <color name="icon_secondary">#8696A0</color>
+    <color name="accent_green">#21C063</color>
+    <color name="accent_on_soft">#D9FDD3</color>
+    <color name="accent_soft">#103629</color>
+    <color name="danger">#F28B82</color>
+    <color name="danger_soft">#3A1D1B</color>
+    <color name="chip_privacy">#60A5FA</color>
+    <color name="chip_media">#FBBF24</color>
+    <color name="chip_custom">#C084FC</color>
+    <color name="chip_record">#F87171</color>
+    <color name="chip_home">#94A3B8</color>
+    <color name="chip_general">#21C063</color>
+    <color name="hero_icon_bg">#26FFFFFF</color>
+    <color name="status_success_bg">#123B2A</color>
+    <color name="status_warning_bg">#4A3B12</color>
+    <color name="status_error_bg">#5A2420</color>
+    <color name="status_update_bg">#1B3556</color>
     <color name="whatsapp_dark_green">#128C7E</color>
     <color name="whatsapp_teal">#075E54</color>
 

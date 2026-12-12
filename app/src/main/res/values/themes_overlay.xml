@@ -39,4 +39,23 @@
         <item name="paletteNeutralVariant30">@color/text_secondary</item>
         <item name="paletteNeutralVariant80">@color/text_secondary</item>
     </style>
+
+    <!-- WhatsApp-like neutral surfaces, used with preset colours (not Monet) -->
+    <style name="ThemeOverlay.WhatsAppSurfaces">
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorSurfaceDim">#FFFFFF</item>
+        <item name="colorSurfaceBright">#FFFFFF</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F7F8FA</item>
+        <item name="colorSurfaceContainer">#F0F2F5</item>
+        <item name="colorSurfaceContainerHigh">#E9EDEF</item>
+        <item name="colorSurfaceContainerHighest">#E1E5E8</item>
+        <item name="colorSurfaceVariant">#F0F2F5</item>
+        <item name="colorOnSurface">#111B21</item>
+        <item name="colorOnBackground">#111B21</item>
+        <item name="colorOnSurfaceVariant">#667781</item>
+        <item name="colorOutline">#8696A0</item>
+        <item name="colorOutlineVariant">#E9EDEF</item>
+    </style>
 </resources>

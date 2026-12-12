@@ -11,6 +11,7 @@ import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
+import com.wmods.wppenhacer.xposed.features.others.settings.WaeSettingsHost
 import com.wmods.wppenhacer.xposed.core.WppCore.getPrivBoolean
 import com.wmods.wppenhacer.xposed.core.WppCore.homeActivityClass
 import com.wmods.wppenhacer.xposed.core.WppCore.setPrivBoolean
@@ -79,15 +80,7 @@ class MenuHome(classLoader: ClassLoader, preferences: SharedPreferences) :
         iconDraw!!.setTint(-0x796960)
         itemMenu.icon = iconDraw
         itemMenu.setOnMenuItemClickListener {
-            try {
-                val intent = activity.packageManager.getLaunchIntentForPackage(
-                    BuildConfig.APPLICATION_ID
-                )
-                intent!!.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                activity.startActivity(intent)
-            } catch (e: Exception) {
-                Utils.showToast(e.message)
-            }
+            WaeSettingsHost.open(activity, WaeSettingsHost.PAGE_ROOT, activity.getString(R.string.app_name))
             true
         }
     }

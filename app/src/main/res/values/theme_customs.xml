@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="ThemeOverlay.MaterialGreen" parent="ThemeOverlay.Material3">
-        <item name="colorPrimary">#2E6C31</item>
+        <item name="colorPrimary">#128C4A</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorPrimaryContainer">#B8F5B4</item>
-        <item name="colorOnPrimaryContainer">#002204</item>
+        <item name="colorPrimaryContainer">#D9FDD3</item>
+        <item name="colorOnPrimaryContainer">#0B3D1E</item>
         <item name="colorSecondary">#52634F</item>
         <item name="colorOnSecondary">#FFFFFF</item>
         <item name="colorSecondaryContainer">#D5E8CE</item>
@@ -13,8 +13,8 @@
         <item name="colorOnTertiary">#FFFFFF</item>
         <item name="colorTertiaryContainer">#BCEBEB</item>
         <item name="colorOnTertiaryContainer">#002021</item>
-        <item name="colorAccent">#2E6C31</item>
-        <item name="android:colorAccent">#2E6C31</item>
+        <item name="colorAccent">#128C4A</item>
+        <item name="android:colorAccent">#128C4A</item>
     </style>
 
     <style name="ThemeOverlay.MaterialBlue" parent="ThemeOverlay.Material3">
